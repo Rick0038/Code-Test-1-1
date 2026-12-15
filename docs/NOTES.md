@@ -4,7 +4,7 @@ Terraform that gives one Kubernetes service account read and write access to the
 
 ## How to run
 
-Needs Terraform 1.11 or newer. No AWS account is needed for this (use a fresh clone, with no local state):
+Needs Terraform 1.11 or newer. Run from the project folder, in a fresh clone with no local state. No AWS account is needed:
 
 ```bash
 cp offline_override.tf.example offline_override.tf      # dummy credentials
@@ -15,13 +15,13 @@ terraform test
 rm offline_override.tf
 ```
 
-The plan I got is in [docs/plan-output.txt](docs/plan-output.txt), made this way with dummy credentials. I also applied and destroyed it on LocalStack. More: [running](docs/running.md), [design and diagrams](docs/design.md).
+The plan I got is in [plan-output.txt](plan-output.txt), made this way with dummy credentials. I also applied and destroyed it on LocalStack. More: [running](running.md), [design and diagrams](design.md).
 
 Next team: add one entry to `teams` in the `tfvars`. The service account then needs the annotation `eks.amazonaws.com/role-arn: <role ARN>`.
 
 ## Main steps
 
-One pull request per step: project setup, bucket module, IRSA role, S3 policy with input validation and a helper script, remote state design, docs. The plan is in [Plan/](Plan/PLAN.md).
+One pull request per step: project setup, bucket module, IRSA role, S3 policy with input validation and a helper script, remote state design, docs. The plan is in [Plan/](../Plan/PLAN.md).
 
 ## Assumptions and decisions
 
@@ -30,8 +30,8 @@ One pull request per step: project setup, bucket module, IRSA role, S3 policy wi
 - **One cluster or environment per AWS account:** bucket (`<team>-<account_id>`) and role (`<team>-s3-access`) names carry no environment. The bucket is in the cluster's account, which is read from the OIDC ARN.
 - **Bucket:** private, SSE-S3, versioned, TLS only. No KMS key. `force_destroy` is off.
 - **No public modules:** the code is small, and the permissions stay visible.
-- **State is local.** Remote state is [designed, not built](docs/remote-state.md): it was not asked for.
-- **Helper script** `scripts/tf.sh` is an extra, for LocalStack, tested only on Linux.
+- **State is local.** Remote state is [designed, not built](remote-state.md): it was not asked for.
+- **Helper script** [`scripts/tf.sh`](../scripts/tf.sh) is an extra, for LocalStack, tested only on Linux.
 - **Not proven:** that other access is refused. LocalStack was not enforcing IAM and there was no real cluster.
 
 ## How AI was used

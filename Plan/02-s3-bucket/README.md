@@ -15,6 +15,8 @@ The bucket is what the role and policy point at.
 aws_region  = "eu-west-1"
 environment = "dev"
 
+oidc_provider_arn = "arn:aws:iam::111122223333:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/<id>"
+
 teams = {
   payments = { # the key is the team name
     namespace            = "payments"

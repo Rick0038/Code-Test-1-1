@@ -1,5 +1,7 @@
 # Testing on LocalStack
 
+This is the setup we used, with LocalStack in a Linux VM. For general install and run steps see [running.md](running.md).
+
 LocalStack runs in Docker inside a Linux VM. Terraform runs on Windows and reaches it through an SSH tunnel.
 
 ```
@@ -31,7 +33,7 @@ The LocalStack image is about 1.1 GB, so keep a few GB of disk free.
 
 ## Each session
 
-**1. Start LocalStack (in the VM).** `read -s` keeps the token out of the shell history.
+**1. Start LocalStack (in the VM).** `read -s` keeps the token out of the shell history. To keep the token in a file instead, copy `.env.example` to `.env`, which git ignores.
 
 ```bash
 read -rsp "Token: " LOCALSTACK_AUTH_TOKEN; export LOCALSTACK_AUTH_TOKEN; echo

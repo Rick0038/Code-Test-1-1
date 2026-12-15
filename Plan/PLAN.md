@@ -10,7 +10,7 @@ Pod (service account) --> IAM role (only that service account) --> objects in th
 
 ## 2. Features, in order
 
-One feature = one branch = one pull request. We merge it before starting the next. The exception: 05 and 06 share the branch of 04.
+One feature = one branch = one pull request. We merge it before starting the next. The exceptions: 05 and 06 share the branch of 04, and 09 shares the branch of 08.
 
 | # | Feature | Branch | What you get after merge |
 |---|---------|--------|--------------------------|
@@ -22,7 +22,7 @@ One feature = one branch = one pull request. We merge it before starting the nex
 | 06 | [Helper script](06-helper-scripts/README.md) | with 04 | One wrapper for Terraform on LocalStack |
 | 07 | [Remote state](07-remote-state/README.md) | `feature/07-remote-state` | Design document only, no code |
 | 08 | [Testing and plan evidence](08-testing/README.md) | `feature/08-09-docs` | Saved plan and test apply on LocalStack |
-| 09 | [Notes and submission](09-notes-and-submission/README.md) | with 08 | `NOTES.md` and the final archive |
+| 09 | [Notes and submission](09-notes-and-submission/README.md) | with 08 | [`NOTES.md`](../docs/NOTES.md) and the final archive |
 
 ## 3. Target layout
 
@@ -32,23 +32,24 @@ One feature = one branch = one pull request. We merge it before starting the nex
 │   ├── s3-bucket/                # one secure bucket
 │   └── irsa-s3-role/             # one role + its bucket policy
 ├── envs/
-│   ├── dev/                      # terraform.tfvars (and .example copy)
-│   └── localstack/               # same files, for LocalStack
+│   ├── dev/                      # example tfvars for a real account, not used in testing
+│   └── localstack/               # example tfvars for LocalStack
 ├── scripts/
 │   └── tf.sh                     # Terraform against LocalStack (Linux)
 ├── main.tf                       # wires the modules, once per team
 ├── variables.tf  outputs.tf  providers.tf  versions.tf
 ├── offline_override.tf.example   # plan with dummy credentials
 ├── tests/validation.tftest.hcl
+├── README.md                     # index of the documents
 ├── docs/
+│   ├── NOTES.md                  # one-page notes
+│   ├── CLAUDE.md                 # AI assistant instructions
 │   ├── localstack.md             # how to test on LocalStack
 │   ├── running.md                # how to run, with and without the script
 │   ├── design.md                 # diagrams
 │   ├── remote-state.md           # remote state design, not built
 │   └── plan-output.txt
-├── .env.example
-├── NOTES.md
-└── CLAUDE.md
+└── .env.example
 ```
 
 ## 4. Coding style
@@ -76,7 +77,7 @@ One feature = one branch = one pull request. We merge it before starting the nex
 | Permissions | `GetObject`, `PutObject`, `AbortMultipartUpload` | "Read and write objects". No delete and no list. |
 | Encryption | SSE-S3 | A customer KMS key adds key permissions and cost. |
 | State | Local, with remote state [designed](../docs/remote-state.md) | Not asked for, and it adds more to review than the task itself. |
-| Terraform version | 1.11 or newer | S3 lock files are no longer experimental from 1.11. |
+| Terraform version | 1.11 or newer | The S3 lock file in the remote state design is stable from 1.11. |
 
 Pod Identity was the other option. It is AWS's newer method, but it needs an agent add-on on the cluster and an association resource.
 
@@ -101,7 +102,7 @@ Committed on purpose: `.terraform.lock.hcl`, so everyone gets the same provider 
 | Tool | Needed for | When |
 |------|------------|------|
 | Terraform 1.11 or newer | Everything | Before 01 |
-| Git Bash (already installed with Git) | Running the scripts | Ready |
+| Bash on Linux | Running `scripts/tf.sh` | Ready, in the VM |
 | GitHub CLI (`gh`), optional | Raising PRs from the terminal | Before 01 |
 | Linux VM with Docker and `lstk` | Running LocalStack | Ready |
 

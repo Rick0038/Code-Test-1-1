@@ -1,6 +1,6 @@
 # 05: Input validation and tests
 
-**Branch:** `feature/05-validation`
+**Branch:** built together with 04 on `feature/04-s3-policy`
 
 ## What
 `validation` blocks in the modules, plus `tests/validation.tftest.hcl`.

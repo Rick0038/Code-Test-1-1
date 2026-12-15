@@ -3,7 +3,7 @@
 **Branch:** `feature/08-09-docs`
 
 ## What
-`NOTES.md` (one page at most) and the archive for the recruiter.
+[`docs/NOTES.md`](../../docs/NOTES.md) (one page at most), linked from the root `README.md`, and the archive for the recruiter.
 
 ## Why
 The notes are how the reviewers judge the choices.

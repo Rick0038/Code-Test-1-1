@@ -21,4 +21,4 @@ The ignore rules must exist before any secret or state file does. A token commit
 
 ## Done when
 - `terraform init` works.
-- `git check-ignore .env envs/dev/terraform.tfvars envs/dev/backend.hcl` lists all three.
+- `git check-ignore .env envs/localstack/terraform.tfvars offline_override.tf` lists all three.
