@@ -16,7 +16,7 @@ Plain commands in [docs/running.md](../../docs/running.md).
 
 **Way B: LocalStack (our extra check)**
 
-Start LocalStack and the tunnel as in [docs/localstack.md](../../docs/localstack.md), then:
+Start LocalStack as in [docs/localstack.md](../../docs/localstack.md), then, in the Linux VM:
 
 ```bash
 bash scripts/tf.sh localstack init
