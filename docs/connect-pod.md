@@ -45,6 +45,8 @@ Example result for the team `payments`:
 
 ## Step 2: give them to the service
 
+A complete, runnable version of this is in [app-example](../app-example/README.md).
+
 Save as `payments.yaml`, replacing the ARN, bucket, region and image:
 
 ```yaml

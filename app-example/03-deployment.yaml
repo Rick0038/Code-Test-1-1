@@ -20,7 +20,7 @@ spec:
         fsGroup: 101
       initContainers:
         - name: publish-page
-          image: public.ecr.aws/aws-cli/aws-cli:latest
+          image: public.ecr.aws/aws-cli/aws-cli:2.44.0
           command: ["sh", "/scripts/publish.sh"]
           envFrom:
             - configMapRef:
@@ -35,7 +35,7 @@ spec:
               mountPath: /html
       containers:
         - name: nginx
-          image: nginxinc/nginx-unprivileged:stable-alpine
+          image: nginxinc/nginx-unprivileged:1.30-alpine
           ports:
             - containerPort: 8080
           readinessProbe:
