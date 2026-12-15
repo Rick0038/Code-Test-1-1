@@ -10,13 +10,9 @@ The exercise asks to see a plan and to say how it was made.
 
 ## Details
 
-**Way A: dummy credentials (the reviewer needs only Terraform and bash)**
+**Way A: dummy credentials (the reviewer needs only Terraform)**
 
-```bash
-cp envs/dev/terraform.tfvars.example envs/dev/terraform.tfvars
-./scripts/tf.sh dev init --offline
-./scripts/tf.sh dev plan --offline
-```
+Plain commands in [docs/running.md](../../docs/running.md).
 
 **Way B: LocalStack (our extra check)**
 
@@ -24,8 +20,8 @@ Start LocalStack and the tunnel as in [docs/localstack.md](../../docs/localstack
 
 ```bash
 ./scripts/bootstrap-state.sh localstack
-./scripts/tf.sh localstack init
-./scripts/tf.sh localstack apply
+bash scripts/tf.sh localstack init
+bash scripts/tf.sh localstack apply
 ```
 
 - The token is never written in a committed file, commit message or PR.

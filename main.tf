@@ -20,5 +20,6 @@ module "irsa_role" {
   namespace            = each.value.namespace
   service_account_name = each.value.service_account_name
   oidc_provider_arn    = var.oidc_provider_arn
+  bucket_arn           = module.s3_bucket[each.key].bucket_arn
   tags                 = { Team = each.key }
 }

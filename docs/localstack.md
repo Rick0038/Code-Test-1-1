@@ -61,6 +61,8 @@ terraform output
 
 These variables last only for that terminal window.
 
+To run Terraform inside the VM instead, install Terraform there, copy the project over and use the helper script: see [running.md](running.md). No tunnel is needed then.
+
 **4. Stop.** In the VM: `lstk stop`. Close the tunnel with `Ctrl+C`.
 
 ## Problems we hit

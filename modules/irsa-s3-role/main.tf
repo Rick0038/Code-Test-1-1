@@ -33,3 +33,25 @@ resource "aws_iam_role" "this" {
   assume_role_policy = data.aws_iam_policy_document.trust.json
   tags               = var.tags
 }
+
+# Objects only. No delete, no list, nothing on the bucket itself.
+data "aws_iam_policy_document" "s3_objects" {
+  statement {
+    sid    = "ReadWriteTeamObjects"
+    effect = "Allow"
+
+    actions = [
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:AbortMultipartUpload",
+    ]
+
+    resources = ["${var.bucket_arn}/*"]
+  }
+}
+
+resource "aws_iam_role_policy" "s3_objects" {
+  name   = "s3-objects"
+  role   = aws_iam_role.this.id
+  policy = data.aws_iam_policy_document.s3_objects.json
+}
