@@ -11,14 +11,14 @@ The notes are how the reviewers judge the choices.
 ## NOTES.md sections
 1. How to run it
 2. Main steps
-3. Assumptions and decisions, including that remote state and scripts are extras, and the LocalStack drawbacks from [07](../07-remote-state/README.md)
+3. Assumptions and decisions, including why remote state is [designed but not built](../../docs/remote-state.md), and that the helper script is an extra
 4. How AI was used: which tool, for what, what you changed or rejected, how you checked. **Write this part from what really happened, in your own words.**
 5. Improvements, most valuable first:
-   1. CI running fmt, validate, test and a security scan
-   2. Test the access for real from a pod on a real cluster
-   3. Permissions boundary on the roles
-   4. KMS keys for the state and team buckets
-   5. Lifecycle rules and access logging
+   1. Remote state with locking, as designed
+   2. CI running fmt, validate, test and a security scan
+   3. Test the access for real from a pod on a real cluster
+   4. Permissions boundary on the roles
+   5. KMS keys, lifecycle rules and access logging
 
 ## Archive
 Make it from a fresh clone, so ignored files (token, state) cannot get in, and `.git` is included:
