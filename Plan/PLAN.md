@@ -40,6 +40,7 @@ One feature = one branch = one pull request. We merge it before starting the nex
 ├── variables.tf  outputs.tf  providers.tf  versions.tf
 ├── offline_override.tf.example   # plan with dummy credentials
 ├── tests/validation.tftest.hcl
+├── app-example/                  # example nginx pod YAML, not tested
 ├── README.md                     # index of the documents
 ├── docs/
 │   ├── NOTES.md                  # one-page notes
