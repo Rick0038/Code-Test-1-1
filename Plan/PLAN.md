@@ -113,7 +113,7 @@ If Docker will not run on this machine, the plan still works with dummy credenti
 1. Branch from an up-to-date `main`.
 2. Build only what the feature README lists.
 3. Run `terraform fmt -check -recursive` and `terraform validate` (from 02 on).
-4. Commit and push.
+4. You review the changes. Commit and push only when you say so.
 5. Open a PR with: what, why, how it was checked.
 6. You review and approve the merge.
 7. Merge with a merge commit (no squash), so the history shows each feature. Update local `main`.
