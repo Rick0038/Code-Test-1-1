@@ -1,0 +1,12 @@
+# Copy to terraform.tfvars and set real values. terraform.tfvars is ignored by git.
+aws_region  = "eu-west-1"
+environment = "dev"
+
+oidc_provider_arn = "arn:aws:iam::111122223333:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/EXAMPLED539D4633E53DE1B71EXAMPLE"
+
+teams = {
+  payments = { # the key is the team name
+    namespace            = "payments"
+    service_account_name = "payments-api"
+  }
+}

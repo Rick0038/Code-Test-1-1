@@ -20,19 +20,15 @@ cp envs/dev/terraform.tfvars.example envs/dev/terraform.tfvars
 
 **Way B: LocalStack (our extra check)**
 
+Start LocalStack and the tunnel as in [docs/localstack.md](../../docs/localstack.md), then:
+
 ```bash
-npm install -g @localstack/lstk
-# put the token in .env, then load it into LOCALSTACK_AUTH_TOKEN
-lstk start
 ./scripts/bootstrap-state.sh localstack
 ./scripts/tf.sh localstack init
 ./scripts/tf.sh localstack apply
 ```
 
-The exact `lstk` commands will be checked against its help when we get here.
-
-- You give the token at this step. It goes only in `.env`, never in a committed file, commit message or PR.
-- If you have run `lstk login` before, the saved token takes priority over the variable.
+- The token is never written in a committed file, commit message or PR.
 - Save the plan text to `docs/plan-output.txt`.
 - Run the lock test from [07](../07-remote-state/README.md).
 

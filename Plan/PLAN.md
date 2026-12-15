@@ -43,7 +43,9 @@ One feature = one branch = one pull request. We merge it before starting the nex
 ├── variables.tf  outputs.tf  providers.tf  versions.tf  backend.tf
 ├── offline_override.tf.example   # plan with dummy credentials, no backend bucket
 ├── tests/validation.tftest.hcl
-├── docs/plan-output.txt
+├── docs/
+│   ├── localstack.md             # how to test on LocalStack
+│   └── plan-output.txt
 ├── .env.example
 ├── NOTES.md
 └── CLAUDE.md
@@ -102,11 +104,9 @@ Committed on purpose: `.terraform.lock.hcl`, so everyone gets the same provider 
 | Terraform 1.11 or newer | Everything | Before 01 |
 | Git Bash (already installed with Git) | Running the scripts | Ready |
 | GitHub CLI (`gh`), optional | Raising PRs from the terminal | Before 01 |
-| Node.js LTS | Installing `lstk` | Before 07 |
-| Docker Desktop (uses WSL2) | `lstk` runs LocalStack in a container | Before 07 |
-| `lstk` (`npm install -g @localstack/lstk`) | LocalStack | Before 07 |
+| Linux VM with Docker and `lstk` | Running LocalStack | Ready |
 
-If Docker will not run on this machine, the plan still works with dummy credentials, which the exercise accepts. The state backend is then written but untested, and the notes say so.
+Docker is not installed on Windows. LocalStack runs in a Debian VM and Terraform reaches it through an SSH tunnel: see [docs/localstack.md](../docs/localstack.md).
 
 ## 8. How each feature goes
 

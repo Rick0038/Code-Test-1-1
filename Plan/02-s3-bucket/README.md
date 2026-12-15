@@ -44,3 +44,8 @@ Root output: `bucket_names`, a map of team to bucket name.
 ## Done when
 - `terraform validate` passes.
 - The module has no provider block and no hard-coded names.
+
+## Checked (2026-12-15)
+- `terraform fmt -check` and `validate` pass.
+- Plan with dummy credentials: 6 to add, bucket `payments-111122223333`.
+- [LocalStack](../../docs/localstack.md) apply: 6 added, a second plan shows no changes. Read back: public access blocked, bucket owner enforced, AES256, versioning enabled, TLS-only policy.
