@@ -47,6 +47,7 @@ One feature = one branch = one pull request. We merge it before starting the nex
 │   ├── localstack.md             # how to test on LocalStack
 │   ├── running.md                # how to run, with and without the script
 │   ├── design.md                 # diagrams
+│   ├── connect-pod.md            # how a pod uses the role and bucket
 │   ├── remote-state.md           # remote state design, not built
 │   └── plan-output.txt
 └── .env.example

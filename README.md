@@ -10,6 +10,7 @@ Terraform that lets one Kubernetes service account on EKS read and write the obj
 |----------|---------------|
 | [Notes](docs/NOTES.md) | One-page summary of the exercise |
 | [Install and run](docs/running.md) | Step by step for Linux and Windows: plan only, LocalStack, real AWS |
+| [Connect your service](docs/connect-pod.md) | After apply: how the pod gets access and the bucket name |
 | [Design](docs/design.md) | Diagrams: access flow, resources, code structure, testing |
 | [Saved plan](docs/plan-output.txt) | `terraform plan` output, made with dummy credentials |
 | [LocalStack setup](docs/localstack.md) | How the code was tested in a Linux VM |

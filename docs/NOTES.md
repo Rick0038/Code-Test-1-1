@@ -17,7 +17,7 @@ rm offline_override.tf
 
 The plan I got is in [plan-output.txt](plan-output.txt), made this way with dummy credentials. I also applied and destroyed it on LocalStack. More: [running](running.md), [design and diagrams](design.md).
 
-Next team: add one entry to `teams` in the `tfvars`. The service account then needs the annotation `eks.amazonaws.com/role-arn: <role ARN>`.
+Next team: add one entry to `teams` in the `tfvars`. The service account then needs the annotation `eks.amazonaws.com/role-arn: <role ARN>`: see [connect-pod.md](connect-pod.md).
 
 ## Main steps
 
