@@ -1,0 +1,18 @@
+# Terraform generated files
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local files with real values. Each has a committed .example copy.
+.env
+terraform.tfvars
+*.auto.tfvars
+backend.hcl
+*_override.tf
+
+# Submission archives and local assistant settings
+*.zip
+.claude/settings.local.json
