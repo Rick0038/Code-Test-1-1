@@ -10,7 +10,7 @@ Pod (service account) --> IAM role (only that service account) --> objects in th
 
 ## 2. Features, in order
 
-One feature = one branch = one pull request. We merge it before starting the next.
+One feature = one branch = one pull request. We merge it before starting the next. The exception: 05 and 06 share the branch of 04.
 
 | # | Feature | Branch | What you get after merge |
 |---|---------|--------|--------------------------|
@@ -18,8 +18,8 @@ One feature = one branch = one pull request. We merge it before starting the nex
 | 02 | [S3 bucket module](02-s3-bucket/README.md) | `feature/02-s3-bucket` | A secure bucket per team |
 | 03 | [IAM role module (IRSA)](03-iam-role-irsa/README.md) | `feature/03-iam-role` | A role only one service account can assume |
 | 04 | [Least-privilege policy](04-least-privilege-policy/README.md) | `feature/04-s3-policy` | Object read/write on that bucket only |
-| 05 | [Input validation and tests](05-input-validation/README.md) | `feature/05-validation` | Bad input fails at plan time with a clear message |
-| 06 | [Helper scripts](06-helper-scripts/README.md) | `feature/06-scripts` | One command per task, per environment |
+| 05 | [Input validation and tests](05-input-validation/README.md) | with 04 | Bad input fails at plan time with a clear message |
+| 06 | [Helper script](06-helper-scripts/README.md) | with 04 | One wrapper for Terraform on LocalStack |
 | 07 | [Remote state](07-remote-state/README.md) | `feature/07-remote-state` | Encrypted, versioned, locked state bucket |
 | 08 | [Testing and plan evidence](08-testing/README.md) | `feature/08-testing` | Saved plan, test apply and lock test on LocalStack |
 | 09 | [Notes and submission](09-notes-and-submission/README.md) | `feature/09-notes` | `NOTES.md` and the final archive |
@@ -36,15 +36,15 @@ One feature = one branch = one pull request. We merge it before starting the nex
 │   ├── dev/                      # terraform.tfvars + backend.hcl (and .example copies)
 │   └── localstack/               # same files, for LocalStack
 ├── scripts/
-│   ├── tf.sh                     # init, plan, apply for one environment
-│   ├── bootstrap-state.sh        # creates the state bucket, writes backend.hcl
-│   └── check.sh                  # fmt, validate, test
+│   ├── tf.sh                     # Terraform against LocalStack (Linux)
+│   └── bootstrap-state.sh        # creates the state bucket, writes backend.hcl
 ├── main.tf                       # wires the modules, once per team
 ├── variables.tf  outputs.tf  providers.tf  versions.tf  backend.tf
 ├── offline_override.tf.example   # plan with dummy credentials, no backend bucket
 ├── tests/validation.tftest.hcl
 ├── docs/
 │   ├── localstack.md             # how to test on LocalStack
+│   ├── running.md                # how to run, with and without the script
 │   └── plan-output.txt
 ├── .env.example
 ├── NOTES.md

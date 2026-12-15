@@ -29,3 +29,9 @@ An inline policy is used because it belongs to one role and is removed with it.
 
 ## Done when
 The plan shows exactly these three actions on `<bucket>/*`.
+
+## Checked (2026-12-15)
+- `terraform fmt -check` and `validate` pass.
+- [LocalStack](../../docs/localstack.md) apply: 1 policy added, a second plan shows no changes.
+- Policy read back: only these three actions, resource `arn:aws:s3:::payments-000000000000/*`.
+- Not checked: that other access is denied. IAM enforcement was not turned on in our LocalStack.

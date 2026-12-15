@@ -29,3 +29,14 @@ Tests use `mock_provider`, so they need no AWS account: one good case, and one f
 
 ## Done when
 `terraform test` passes.
+
+## Added while building
+- `account_id` must be 12 digits.
+- `bucket_arn` must name one bucket. A wildcard here would widen the policy.
+- `oidc_provider_arn` is also checked at the root, because the root reads the account ID from it.
+- One test asserts the least-privilege result: the three actions, the object-only resource and the single service account.
+
+## Checked (2026-12-15)
+- `terraform test`: 10 passed, 0 failed.
+- A team named `Pay_Team` and an ARN of `not-an-arn` stop `terraform plan` with the messages above.
+- Valid input on LocalStack: no changes.
