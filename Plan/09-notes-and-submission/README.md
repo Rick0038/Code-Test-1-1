@@ -1,6 +1,6 @@
 # 09: Notes and submission
 
-**Branch:** `feature/09-notes`
+**Branch:** `feature/08-09-docs`
 
 ## What
 `NOTES.md` (one page at most) and the archive for the recruiter.

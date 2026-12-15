@@ -1,6 +1,6 @@
 # 08: Testing and plan evidence
 
-**Branch:** `feature/08-testing`
+**Branch:** `feature/08-09-docs`
 
 ## What
 A saved plan and a test apply on LocalStack.
@@ -32,3 +32,9 @@ LocalStack shows that the resources can be created. It does not show that AWS wo
 ## Done when
 - The saved plan is committed.
 - LocalStack apply succeeds, or the notes say why it was skipped.
+
+## Checked (2026-12-15, fresh copy on Debian 13)
+- Dummy-credential plan: 8 to add, saved to [docs/plan-output.txt](../../docs/plan-output.txt).
+- `validate` and `fmt -check` pass, `terraform test` 10 passed.
+- A team named `Pay_Team` stops the plan with a message that says what to fix.
+- LocalStack: 8 added, no changes on the second plan, 8 destroyed.

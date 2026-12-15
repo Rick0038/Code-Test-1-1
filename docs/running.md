@@ -18,7 +18,7 @@ The script picks the `tfvars` file, points Terraform at LocalStack with fake key
 
 ## Plain Terraform: plan without AWS or LocalStack
 
-Uses dummy credentials. This creates nothing.
+Uses dummy credentials. This creates nothing. Run it where there is no `terraform.tfstate` from an earlier apply, or Terraform tries to check those resources on real AWS and fails.
 
 Linux or macOS:
 
