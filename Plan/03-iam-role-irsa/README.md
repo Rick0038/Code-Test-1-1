@@ -31,3 +31,12 @@ eks.amazonaws.com/role-arn: <role ARN>
 
 ## Done when
 The plan shows the trust policy with the exact `sub` and `aud` values.
+
+## Assumption
+IAM role names are unique across an account, and bucket names include only the team and account. So this expects one environment or cluster per AWS account. Two clusters in one account would need the environment in both names.
+
+## Checked (2026-12-15)
+- `terraform fmt -check` and `validate` pass.
+- [LocalStack](../../docs/localstack.md) apply: 1 role added, a second plan shows no changes.
+- Trust policy read back: `StringEquals` on `sub` = `system:serviceaccount:payments:payments-api` and `aud` = `sts.amazonaws.com`.
+- Not checked: that another service account is refused. That needs a real cluster.

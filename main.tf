@@ -11,3 +11,14 @@ module "s3_bucket" {
   account_id = local.account_id
   tags       = { Team = each.key }
 }
+
+module "irsa_role" {
+  source   = "./modules/irsa-s3-role"
+  for_each = var.teams
+
+  team_name            = each.key
+  namespace            = each.value.namespace
+  service_account_name = each.value.service_account_name
+  oidc_provider_arn    = var.oidc_provider_arn
+  tags                 = { Team = each.key }
+}
