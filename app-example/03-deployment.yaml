@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-example
+  namespace: payments
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx-example
+  template:
+    metadata:
+      labels:
+        app: nginx-example
+    spec:
+      serviceAccountName: payments-api # this is what gives the pod its role
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        fsGroup: 101
+      initContainers:
+        - name: publish-page
+          image: public.ecr.aws/aws-cli/aws-cli:latest
+          command: ["sh", "/scripts/publish.sh"]
+          envFrom:
+            - configMapRef:
+                name: nginx-example
+          env:
+            - name: HOME
+              value: /tmp
+          volumeMounts:
+            - name: scripts
+              mountPath: /scripts
+            - name: html
+              mountPath: /html
+      containers:
+        - name: nginx
+          image: nginxinc/nginx-unprivileged:stable-alpine
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              memory: 64Mi
+          volumeMounts:
+            - name: html
+              mountPath: /usr/share/nginx/html
+              readOnly: true
+      volumes:
+        - name: scripts
+          configMap:
+            name: nginx-example
+            items:
+              - key: publish.sh
+                path: publish.sh
+        - name: html
+          emptyDir: {}

@@ -199,7 +199,7 @@ Use the role ARN from `terraform output`:
 kubectl annotate serviceaccount payments-api -n payments eks.amazonaws.com/role-arn=<role ARN>
 ```
 
-Then restart the service's pods.
+Then restart the service's pods. Full steps, including the bucket name and how to check it: [connect-pod.md](connect-pod.md).
 
 ### C6. Remove
 

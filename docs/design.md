@@ -2,7 +2,7 @@
 
 ## How the service gets access
 
-No long-lived keys. The pod swaps its service account token for temporary AWS credentials (IRSA).
+No long-lived keys. The pod swaps its service account token for temporary AWS credentials (IRSA). Setup steps: [connect-pod.md](connect-pod.md).
 
 ```mermaid
 sequenceDiagram
