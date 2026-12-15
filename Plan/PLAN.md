@@ -20,8 +20,8 @@ One feature = one branch = one pull request. We merge it before starting the nex
 | 04 | [Least-privilege policy](04-least-privilege-policy/README.md) | `feature/04-s3-policy` | Object read/write on that bucket only |
 | 05 | [Input validation and tests](05-input-validation/README.md) | with 04 | Bad input fails at plan time with a clear message |
 | 06 | [Helper script](06-helper-scripts/README.md) | with 04 | One wrapper for Terraform on LocalStack |
-| 07 | [Remote state](07-remote-state/README.md) | `feature/07-remote-state` | Encrypted, versioned, locked state bucket |
-| 08 | [Testing and plan evidence](08-testing/README.md) | `feature/08-testing` | Saved plan, test apply and lock test on LocalStack |
+| 07 | [Remote state](07-remote-state/README.md) | `feature/07-remote-state` | Design document only, no code |
+| 08 | [Testing and plan evidence](08-testing/README.md) | `feature/08-testing` | Saved plan and test apply on LocalStack |
 | 09 | [Notes and submission](09-notes-and-submission/README.md) | `feature/09-notes` | `NOTES.md` and the final archive |
 
 ## 3. Target layout
@@ -31,20 +31,19 @@ One feature = one branch = one pull request. We merge it before starting the nex
 ├── modules/
 │   ├── s3-bucket/                # one secure bucket
 │   └── irsa-s3-role/             # one role + its bucket policy
-├── bootstrap/state/              # separate Terraform: creates the state bucket
 ├── envs/
-│   ├── dev/                      # terraform.tfvars + backend.hcl (and .example copies)
+│   ├── dev/                      # terraform.tfvars (and .example copy)
 │   └── localstack/               # same files, for LocalStack
 ├── scripts/
-│   ├── tf.sh                     # Terraform against LocalStack (Linux)
-│   └── bootstrap-state.sh        # creates the state bucket, writes backend.hcl
+│   └── tf.sh                     # Terraform against LocalStack (Linux)
 ├── main.tf                       # wires the modules, once per team
-├── variables.tf  outputs.tf  providers.tf  versions.tf  backend.tf
-├── offline_override.tf.example   # plan with dummy credentials, no backend bucket
+├── variables.tf  outputs.tf  providers.tf  versions.tf
+├── offline_override.tf.example   # plan with dummy credentials
 ├── tests/validation.tftest.hcl
 ├── docs/
 │   ├── localstack.md             # how to test on LocalStack
 │   ├── running.md                # how to run, with and without the script
+│   ├── remote-state.md           # remote state design, not built
 │   └── plan-output.txt
 ├── .env.example
 ├── NOTES.md
@@ -55,7 +54,7 @@ One feature = one branch = one pull request. We merge it before starting the nex
 
 - **Modules** are small and do one job. A module has `main.tf`, `variables.tf`, `outputs.tf` and `versions.tf`. It has no provider or backend blocks.
 - **The root** only wires modules together. No hard-coded values.
-- **Environments** differ only in their `tfvars` and backend file. The code is the same for all. A new environment is a new folder in `envs/`.
+- **Environments** differ only in their `tfvars`. The code is the same for all. A new environment is a new folder in `envs/`.
 - **Variables** always have a type and a description, plus validation where input can be wrong.
 - **Outputs** always have a description.
 - **Names** use `snake_case` in Terraform and `kebab-case` for AWS resources and folders.
@@ -75,12 +74,12 @@ One feature = one branch = one pull request. We merge it before starting the nex
 | Account ID source | Read from the OIDC provider ARN | No extra input, and no AWS call that would break an offline plan. |
 | Permissions | `GetObject`, `PutObject`, `AbortMultipartUpload` | "Read and write objects". No delete and no list. |
 | Encryption | SSE-S3 | A customer KMS key adds key permissions and cost. |
-| State | S3 backend with `use_lockfile` | Encrypted, versioned and locked. DynamoDB locking is deprecated. |
+| State | Local, with remote state [designed](../docs/remote-state.md) | Not asked for, and it adds more to review than the task itself. |
 | Terraform version | 1.11 or newer | S3 lock files are no longer experimental from 1.11. |
 
 Pod Identity was the other option. It is AWS's newer method, but it needs an agent add-on on the cluster and an association resource.
 
-The state bucket and scripts are more than the exercise asks for. They are kept small, and the notes say they are extra.
+The helper script is more than the exercise asks for. It is kept small, and the notes say it is extra.
 
 ## 6. Git ignore and `.example` files
 
@@ -89,9 +88,8 @@ Rule: every ignored file that a person has to create gets a committed `.example`
 | Real file (ignored) | Committed copy | Holds |
 |---------------------|----------------|-------|
 | `envs/<env>/terraform.tfvars` | `terraform.tfvars.example` | Team list, cluster OIDC ARN |
-| `envs/<env>/backend.hcl` | `backend.hcl.example` | State bucket name, key, region |
 | `.env` | `.env.example` | LocalStack auth token |
-| `offline_override.tf` | `offline_override.tf.example` | Dummy-credential provider, local backend |
+| `offline_override.tf` | `offline_override.tf.example` | Dummy-credential provider |
 
 Also ignored, with no copy (tools generate them): `.terraform/`, `*.tfstate*`, `*.tfplan`, `crash.log`.
 
@@ -126,10 +124,10 @@ Estimates in minutes, with an AI assistant writing the first draft and you revie
 
 | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 |
 |----|----|----|----|----|----|----|----|----|
-| 5 | 10 | 10 | 5 | 15 | 15 | 15 | 15 | 15 |
+| 5 | 10 | 10 | 5 | 15 | 15 | 5 | 15 | 15 |
 
-Total: 1 h 45 min. If it runs over, drop 07 and describe remote state in the notes.
+Total: 1 h 35 min. Feature 07 was cut to a design document to stay within the limit.
 
 ## 10. Left out on purpose
 
-Creating the EKS cluster or OIDC provider, Kubernetes manifests, CI pipeline, KMS keys, lifecycle rules, access logging, replication.
+Remote state (designed, not built), creating the EKS cluster or OIDC provider, Kubernetes manifests, CI pipeline, KMS keys, lifecycle rules, access logging, replication.
