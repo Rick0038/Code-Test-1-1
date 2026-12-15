@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars. terraform.tfvars is ignored by git.
+# 000000000000 is LocalStack's default account. The cluster ID is made up.
+aws_region  = "eu-west-1"
+environment = "localstack"
+
+oidc_provider_arn = "arn:aws:iam::000000000000:oidc-provider/oidc.eks.eu-west-1.amazonaws.com/id/EXAMPLED539D4633E53DE1B71EXAMPLE"
+
+teams = {
+  payments = {
+    namespace            = "payments"
+    service_account_name = "payments-api"
+  }
+}

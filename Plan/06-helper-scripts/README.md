@@ -22,7 +22,7 @@ The usual mistake with several environments is running one environment's variabl
 - stops with a clear message if the environment or a needed file is missing;
 - uses a separate `TF_DATA_DIR` per environment, so backends never mix;
 - passes the matching `tfvars` and backend file;
-- for `localstack`, sets `AWS_ENDPOINT_URL` and fake keys, so it cannot reach real AWS and the code needs no LocalStack settings;
+- for `localstack`, sets `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_S3` and fake keys, so it cannot reach real AWS and the code needs no LocalStack settings. S3 needs its own `s3.localhost.localstack.cloud` address, or bucket requests return 500;
 - for `--offline`, copies the override file, runs, and removes it again, even after an error.
 
 The reviewer can still use plain Terraform. The notes give both ways.
