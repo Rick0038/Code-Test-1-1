@@ -27,11 +27,13 @@ Full mode is opt-in. The root code keeps no `backend` block. The script would ad
 
 The state bucket must exist before Terraform can store anything in it.
 
-```
-1. bootstrap   create the state bucket (bootstrap/state/, its own local state)
-2. configure   write envs/<env>/backend.hcl and backend_override.tf
-3. init        terraform init -backend-config=... (-migrate-state if local state exists)
-4. apply       bucket, role and policy for each team
+```mermaid
+flowchart TD
+    A["1. bootstrap: create the state bucket<br/>bootstrap/state, its own local state"]
+    B["2. configure: write backend.hcl and backend_override.tf"]
+    C["3. init with the backend config<br/>migrate-state if local state exists"]
+    D["4. apply: bucket, role and policy per team"]
+    A --> B --> C --> D
 ```
 
 Removal runs in reverse, because the state of the team resources is inside the state bucket.

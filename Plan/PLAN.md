@@ -21,8 +21,8 @@ One feature = one branch = one pull request. We merge it before starting the nex
 | 05 | [Input validation and tests](05-input-validation/README.md) | with 04 | Bad input fails at plan time with a clear message |
 | 06 | [Helper script](06-helper-scripts/README.md) | with 04 | One wrapper for Terraform on LocalStack |
 | 07 | [Remote state](07-remote-state/README.md) | `feature/07-remote-state` | Design document only, no code |
-| 08 | [Testing and plan evidence](08-testing/README.md) | `feature/08-testing` | Saved plan and test apply on LocalStack |
-| 09 | [Notes and submission](09-notes-and-submission/README.md) | `feature/09-notes` | `NOTES.md` and the final archive |
+| 08 | [Testing and plan evidence](08-testing/README.md) | `feature/08-09-docs` | Saved plan and test apply on LocalStack |
+| 09 | [Notes and submission](09-notes-and-submission/README.md) | with 08 | `NOTES.md` and the final archive |
 
 ## 3. Target layout
 
@@ -43,6 +43,7 @@ One feature = one branch = one pull request. We merge it before starting the nex
 ├── docs/
 │   ├── localstack.md             # how to test on LocalStack
 │   ├── running.md                # how to run, with and without the script
+│   ├── design.md                 # diagrams
 │   ├── remote-state.md           # remote state design, not built
 │   └── plan-output.txt
 ├── .env.example
