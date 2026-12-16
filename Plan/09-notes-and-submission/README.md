@@ -21,7 +21,7 @@ The notes are how the reviewers judge the choices.
    5. KMS keys, lifecycle rules and access logging
 
 ## Archive
-[`submission/cloud-1-submission.zip`](../../submission/cloud-1-submission.zip) is the file to send. It contains the project and its `.git` folder.
+The `.git` folder for the submission is copied as is into `submission/git`, without the dot so it is not hidden. Rename it to `.git` to use it. The `submission/` folder is in `.gitignore`, so it stays local and is not pushed.
 
 ## Done when
 The zip is checked and sent to the recruiter.
