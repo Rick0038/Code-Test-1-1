@@ -21,14 +21,7 @@ The notes are how the reviewers judge the choices.
    5. KMS keys, lifecycle rules and access logging
 
 ## Archive
-Make it from a fresh clone, so ignored files (token, state) cannot get in, and `.git` is included:
-
-```powershell
-git clone https://github.com/Rick0038/Code-Test-1-1.git ..\cloud-1-submission
-Compress-Archive -Path ..\cloud-1-submission -DestinationPath ..\cloud-1-submission.zip
-```
-
-Open the zip and check that `.git` is inside before sending. `Compress-Archive` can skip hidden folders. If `.git` is missing, use Explorer: right-click the folder, then "Compress to ZIP file".
+[`submission/cloud-1-submission.zip`](../../submission/cloud-1-submission.zip) is the file to send. It contains the project and its `.git` folder.
 
 ## Done when
 The zip is checked and sent to the recruiter.

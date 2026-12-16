@@ -15,4 +15,5 @@ backend.hcl
 
 # Submission archives and local assistant settings
 *.zip
+!submission/cloud-1-submission.zip
 .claude/settings.local.json
