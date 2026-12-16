@@ -1,0 +1,18 @@
+[core]
+	repositoryformatversion = 1
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+	autocrlf = false
+	logallrefupdates = false
+[remote "origin"]
+	url = https://github.com/Rick0038/Code-Test-1-1.git
+	tagOpt = --no-tags
+	fetch = +refs/heads/main:refs/remotes/origin/main
+[extensions]
+	objectformat = sha256
+[branch "main"]
+	remote = origin
+	merge = refs/heads/main
